@@ -1,0 +1,34 @@
+def count_stair_ways(n):
+    #base case
+    if n==0:
+        return 1
+    elif n<0:
+        return 0
+    #recursive case
+    else:
+        with_1=count_stair_ways(n-1)
+        with_2=count_stair_ways(n-2)
+        return with_1+with_2
+
+def count_k(n, k):
+    """
+    >>> count_k(3, 3) # 3, 2 + 1, 1 + 2, 1 + 1 + 1
+    4
+    >>> count_k(4, 4)
+    8
+    >>> count_k(10, 3)
+    274
+    >>> count_k(300, 1) # Only one step at a time
+    1
+    """
+    #base case
+    if (n==0)|(k==1):
+        return 1
+    elif (n<0)|(k<0):
+        return 0
+    #recursive case
+    else:
+        with_k=count_k(n-k,k)
+        #each step less than k
+        without_k=count_k(n,k-1)
+        return with_k+without_k
